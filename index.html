@@ -63,7 +63,7 @@ function clr(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch
 function est(s){return Math.max(6000,s.n.length*68)}
 function menu(q){
  clr();playing=false;view='menu';nv.hidden=true;bar.style.width='0';tt.textContent='SNS, cours complet';md.hidden=true;
- var h='<h1>SNS : cours complet</h1><p class="k">18 parties, en vidéo animée ou en lecture. Ta progression est enregistrée sur cet appareil.</p><div class="row"><a href="'+QUIZ+'" target="_blank" rel="noopener">📝 Quiz (1 020 questions)</a><a href="'+DOC+'" target="_blank" rel="noopener">📄 Résumé consolidé</a></div>';
+ var h='<h1>SNS : cours complet</h1><p class="k">18 parties, en vidéo animée ou en lecture. Ta progression est enregistrée sur cet appareil.</p><div class="row"><a href="''" target="_blank" rel="noopener">📝 Quiz (1 020 questions)</a><a href="''" target="_blank" rel="noopener">📄 Résumé consolidé</a></div>';
  h+='<input type="search" id="q" placeholder="Chercher un mot dans tout le cours" aria-label="Recherche" value="'+esc(q||'')+'">';
  if(ST.last)h+='<button class="card s" data-o="'+ST.last+'" data-i="'+(ST.pos[ST.last]||0)+'"><b>Reprendre : Partie '+ST.last+'</b><span>'+esc(short(ST.last))+'</span></button>';
  h+='<div id="res"></div>';
