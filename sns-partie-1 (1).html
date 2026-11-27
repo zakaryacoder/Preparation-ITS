@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNS – Partie 1 : Concepts et bases</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#10302b;--mute:#4d6b65;--acc:#0f766e;--hi:#e9a23b;--line:#cfdcd8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1c;--card:#14302b;--ink:#e8f2ef;--mute:#9bbab3;--acc:#4fd1c0;--hi:#f2b95a;--line:#25463f}}
+:root[data-theme="dark"]{--bg:#0d1f1c;--card:#14302b;--ink:#e8f2ef;--mute:#9bbab3;--acc:#4fd1c0;--hi:#f2b95a;--line:#25463f}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+#bar{height:5px;background:var(--line);flex:none}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+main{flex:1;overflow:auto;padding:22px 18px 8px;max-width:640px;width:100%;margin:0 auto}
+.k{color:var(--mute);font-size:14px;margin:0 0 10px}
+h1{font:700 27px/1.15 Georgia,"Times New Roman",serif;margin:0 0 16px}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:10px 13px;margin:0 0 9px;opacity:0;transform:translateY(8px);transition:.45s}
+li.on{opacity:1;transform:none}
+li b{color:var(--acc)}
+.tip{margin-top:14px;padding:11px 13px;border-radius:10px;background:var(--hi);color:#2a1d05;font-size:15px;opacity:0;transition:.5s}
+.tip.on{opacity:1}
+nav{flex:none;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px 14px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#pp{background:var(--acc);color:#fff;border-color:var(--acc);min-width:110px;font-weight:600}
+#cnt{color:var(--mute);font-size:14px;min-width:46px;text-align:center}
+@media (prefers-reduced-motion:reduce){li,.tip,#bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<main id="m" aria-live="polite"></main>
+<nav>
+<button id="pv" aria-label="Précédent">‹</button>
+<button id="pp">▶ Lancer</button>
+<button id="nx" aria-label="Suivant">›</button>
+<span id="cnt"></span>
+<button id="vx" aria-pressed="true">Voix on</button>
+</nav>
+<script>
+var S=[
+{t:"Partie 1 : concepts et bases du Système National de Santé",b:["<b>Santé</b>, santé publique, santé communautaire","<b>SSP</b>, service de santé, programme de santé","<b>Système de santé</b> et <b>SNS</b>","Principes, modèle marocain, qualités, composantes"],n:"Bienvenue. Dans cette première partie, on pose les bases : les définitions clés, les principes de la loi-cadre, le modèle marocain et les quatre secteurs du système national de santé.",d:"Had l partie hiya l asas: ta3arif + mabadi2 + modèle l maghribi."},
+{t:"Santé et santé publique",b:["<b>Santé</b> : état de complet bien-être physique, mental et social, pas seulement l’absence de maladie (OMS, 1946)","<b>Santé publique</b> : science et art de prévenir les maladies et prolonger la vie par une action collective (OMS, 1952)","Elle vise à : assainir le milieu, lutter contre les maladies à incidence sociale, enseigner l’hygiène, organiser les services pour le diagnostic précoce, assurer un niveau de vie compatible avec la santé"],n:"La santé, selon l’OMS en 1946, c’est un état de complet bien-être physique, mental et social. Ce n’est pas seulement l’absence de maladie. La santé publique, selon l’OMS en 1952, est la science et l’art de prévenir les maladies par une action collective. Elle assainit le milieu, lutte contre les maladies à incidence sociale, enseigne l’hygiène, organise le diagnostic précoce et assure un niveau de vie compatible avec la santé.",d:"Hfedh: OMS 1946 = santé, OMS 1952 = santé publique."},
+{t:"Santé communautaire et soins de santé primaires",b:["<b>Santé communautaire</b> : approche où la population participe à la prise en charge de sa santé et devient actrice (Gagnon, 2011)","<b>SSP</b> : soins essentiels curatifs, préventifs et promotionnels, accessibles à tous, avec la participation de la communauté, à un coût supportable (Alma-Ata, 1978)","Les SSP sont le <b>premier niveau de contact</b> avec le système de santé"],n:"La santé communautaire repose sur la participation de la population. Les soins de santé primaires, définis à Alma-Ata en 1978, sont des soins essentiels, curatifs, préventifs et promotionnels, accessibles à tous, à un coût supportable. Ils constituent le premier niveau de contact avec le système de santé.",d:"SSP = Alma-Ata 1978 = premier niveau de contact."},
+{t:"Service de santé, programme de santé, système de santé",b:["<b>Service de santé</b> : ensemble de prestations de soins, de prévention et de réhabilitation offertes à la population","<b>Programme de santé</b> : objectifs et cibles précis, quantifiés, alignés sur la stratégie nationale. Exemple : maternité sans risque","<b>Système de santé</b> : ensemble cohérent d’éléments sectoriels et intersectoriels qui influencent la santé de la population"],n:"Un service de santé offre des prestations de soins, de prévention et de réhabilitation. Un programme de santé a des objectifs et des cibles quantifiés, par exemple la maternité sans risque. Un système de santé est un ensemble cohérent d’éléments sectoriels et intersectoriels qui agissent ensemble sur la santé de la population.",d:"Programme = objectifs chiffrés. Exemple classique: maternité sans risque."},
+{t:"Le Système National de Santé (SNS)",b:["Ensemble des institutions, organismes, actions et ressources du <b>secteur public et privé</b>, aux niveaux national et régional","But : sécurité sanitaire, protection de la santé, prévention des maladies et épidémies, environnement sain","Définition issue des articles 2 et 3 de la <b>loi-cadre 06-22</b>"],n:"Le système national de santé regroupe toutes les institutions, actions et ressources du secteur public et du secteur privé, aux niveaux national et régional. Son but est la sécurité sanitaire, la protection de la santé et un environnement sain. Cette définition vient des articles 2 et 3 de la loi-cadre 06-22.",d:"SNS = public + privé. Article 2 w 3 dyal loi-cadre 06-22."},
+{t:"Principes du système",b:["Égalité d’accès aux soins et continuité des prestations","Équité dans la répartition spatiale des ressources et des structures","Solidarité et responsabilité de la population","Approche genre, bonne gouvernance, complémentarité intersectorielle","Gestion basée sur les résultats et reddition des comptes","Mutualisation des moyens, mobilisation et participation de tous les acteurs"],n:"Les principes : l’égalité d’accès aux soins, la continuité des prestations, l’équité dans la répartition spatiale, la solidarité, l’approche genre, la bonne gouvernance, la gestion basée sur les résultats avec reddition des comptes, la mutualisation des moyens et la participation de tous les acteurs. Ils sont fixés par l’article 4 de la loi-cadre.",d:"Kter men 3 kalimat: égalité, équité, continuité, gouvernance, genre."},
+{t:"Modèle marocain et moyens d’action",b:["Modèle de soins (loi 34-09) : <b>pyramidal, intégré, hiérarchisé</b>, fondé sur les SSP","<b>Restauration</b> : soins à l’individu malade","<b>Prévention</b> : éviter ou réduire le nombre et la gravité des maladies","<b>Promotion</b> : donner aux populations les moyens d’augmenter leur capital santé","<b>Éducation pour la santé</b> : informer pour des choix adaptés"],n:"Le modèle marocain de soins, selon la loi 34-09, est pyramidal, intégré, hiérarchisé et fondé sur les soins de santé primaires. Ses moyens d’action sont la restauration de la santé, la prévention, la promotion de la santé et l’éducation pour la santé.",d:"3 kalimat: pyramidal, intégré, hiérarchisé. 4 moyens: restauration, prévention, promotion, éducation."},
+{t:"Qualités d’un bon système de santé",b:["Global, efficace, accessible, acceptable","Équitable","Planifiable et évaluable","Souple et modifiable"],n:"Un bon système de santé doit être global, efficace, accessible, acceptable, équitable, planifiable et évaluable, souple et modifiable.",d:"Qcm mohtamal: les qualités."},
+{t:"Les 4 secteurs du SNS",b:["<b>Public</b> : offre de soins du ministère, réseau hospitalier, soins primaires, instituts et laboratoires nationaux, santé des Forces Armées Royales, bureaux d’hygiène communaux","<b>Privé à but non lucratif</b> : établissements de la CNSS, mutuelles, OCP, ONE, Croissant rouge, ligues et fondations","<b>Privé à but lucratif</b> : cabinets, cliniques, pharmacies, opticiens, laboratoires privés","<b>Traditionnel</b> : médecine non formelle (kablas, herboristes), surtout en milieu rural"],n:"Le système national de santé comprend quatre secteurs. Le secteur public, le secteur privé à but non lucratif, le secteur privé à but lucratif, et le secteur traditionnel, très présent en milieu rural avec les kablas et les herboristes.",d:"Fin Partie 1. Mli tkhelsi, golha li w nwelli l partie 2: organisation dyal ministère."}
+];
+var m=document.getElementById('m'),pp=document.getElementById('pp'),vx=document.getElementById('vx'),cnt=document.getElementById('cnt'),bar=document.querySelector('#bar i');
+var i=0,playing=false,voice=true,tm=[],gen=0;
+function clr(){tm.forEach(clearTimeout);tm=[];try{speechSynthesis.cancel()}catch(e){}}
+function est(s){return Math.max(6000,s.n.length*68)}
+function show(k){
+clr();i=k;gen++;var s=S[i];
+m.innerHTML='<p class="k">Partie 1 · diapo '+(i+1)+' / '+S.length+'</p><h1></h1><ul>'+s.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="tip">💡 '+s.d+'</div>';
+m.querySelector('h1').textContent=s.t;
+cnt.textContent=(i+1)+'/'+S.length;bar.style.width=((i+1)/S.length*100)+'%';
+var li=m.querySelectorAll('li'),tip=m.querySelector('.tip');
+if(!playing){li.forEach(function(e){e.classList.add('on')});tip.classList.add('on');return}
+var T=est(s);
+li.forEach(function(e,j){tm.push(setTimeout(function(){e.classList.add('on')},500+j*(T*.7/li.length)))});
+tm.push(setTimeout(function(){tip.classList.add('on')},T*.85));
+var g=gen,done=false;
+function next(){if(done||g!==gen)return;done=true;if(i<S.length-1)show(i+1);else{playing=false;pp.textContent='↻ Rejouer';i=-1}}
+var spoke=false;
+if(voice&&'speechSynthesis' in window){try{var u=new SpeechSynthesisUtterance(s.n);u.lang='fr-FR';u.rate=.95;u.onend=function(){tm.push(setTimeout(next,900))};u.onerror=function(){};speechSynthesis.speak(u);spoke=true;tm.push(setTimeout(next,T*2.2))}catch(e){}}
+if(!spoke)tm.push(setTimeout(next,T));
+}
+pp.onclick=function(){
+if(playing){playing=false;clr();pp.textContent='▶ Reprendre';m.querySelectorAll('li,.tip').forEach(function(e){e.classList.add('on')});return}
+playing=true;pp.textContent='⏸ Pause';show(i<0?0:i)};
+document.getElementById('pv').onclick=function(){show(Math.max(0,i<0?0:i-1))};
+document.getElementById('nx').onclick=function(){show(Math.min(S.length-1,i<0?0:i+1))};
+vx.onclick=function(){voice=!voice;vx.textContent=voice?'Voix on':'Voix off';vx.setAttribute('aria-pressed',voice);if(playing)show(i)};
+show(0);
+</script>
+</body>
+</html>
